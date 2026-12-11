@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-redteam-arena"
+version = "2.0.0"
+description = "AegisArena v2: Interactive Adversarial Agent Red-Teaming, Hybrid RAG Guardrail & Auto-Eval Workbench"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.70.0",
+    "pydantic>=2.7.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aegis_arena = ["static/*"]
