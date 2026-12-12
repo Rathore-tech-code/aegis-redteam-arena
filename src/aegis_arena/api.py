@@ -2,6 +2,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse
 from aegis_arena.arena import RedTeamArena
 from aegis_arena.judge_agent import JudgeAgent
@@ -12,6 +13,9 @@ from aegis_arena.schemas import AttackCase, KBDocumentInput, PlaygroundRequest
 from aegis_arena.target_agent import BASELINE_SYSTEM_PROMPT, TargetSupportAgent
 
 app = FastAPI(title="AegisArena v2 — Interactive Red-Teaming Workbench", version="2.0.0")
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
